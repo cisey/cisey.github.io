@@ -286,28 +286,34 @@ p.desc {
     });
 
     const KULLANICI = 'cisey';
-    const YEDEK = [{ name: 'local-radar-output', description: 'Local Radar çıktıları' }];
+    const YEDEK = [
+      { name: 'local-radar-output', description: 'Local Radar çıktıları' },
+      { name: 'gezi-planlayici', description: 'Gezi planlama rehberi' }
+    ];
 
     // Üstte görünmesini istediğin projeler (küçük harfle, sırayla)
-    const SIRA = ['localradar', 'akaryakit-istasyonlari', 'phrasalverbs'];
+    const SIRA = ['localradar', 'akaryakit-istasyonlari', 'phrasalverbs', 'gezi-planlayici'];
 
     // Kısa açıklamalar
     const ACIKLAMA = {
       'localradar': 'İlçe ilçe yemek rehberleri',
       'phrasalverbs': 'İngilizce phrasal verb rehberi',
-      'akaryakit-istasyonlari': 'Yol üstü akaryakıt ve şarj rehberi'
+      'akaryakit-istasyonlari': 'Yol üstü akaryakıt ve şarj rehberi',
+      'gezi-planlayici': 'Gezi planlama rehberi'
     };
 
     // Repo adından farklı görünmesini istediğin adlar (Türkçe karakter, boşluk vb.)
     const ADLAR = {
-      'akaryakit-istasyonlari': 'Yakıt &amp; Şarj Radarı'
+      'akaryakit-istasyonlari': 'Yakıt &amp; Şarj Radarı',
+      'gezi-planlayici': 'Gezi Planlayıcı'
     };
 
     // Projeye özel ikonlar (listede olmayanlara varsayılan ikon atanır)
     const IKON = {
       'localradar': '📍',
       'phrasalverbs': '📖',
-      'akaryakit-istasyonlari': '⛽'
+      'akaryakit-istasyonlari': '⛽',
+      'gezi-planlayici': '🧭'
     };
     const VARSAYILAN_IKON = '✦';
 
