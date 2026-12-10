@@ -300,17 +300,17 @@ p.desc {
 
     const KULLANICI = 'cisey';
     const YEDEK = [
-      { name: 'LocalRadar', description: 'İlçe ilçe yemek mekânları ve Google puanları' },
+      { name: 'lezzet-atlasi', description: 'İlçe ilçe yemek mekânları ve Google puanları' },
       { name: 'gezi-atlasi', description: 'Gezilecek yerler, puanlar ve rota planlama' },
       { name: 'yakit-sarj-atlasi', description: 'Türkiye genelinde akaryakıt ve şarj istasyonları' }
     ];
 
     // Üstte görünmesini istediğin projeler (küçük harfle, sırayla)
-    const SIRA = ['localradar', 'gezi-atlasi', 'yakit-sarj-atlasi', 'phrasalverbs'];
+    const SIRA = ['lezzet-atlasi', 'gezi-atlasi', 'yakit-sarj-atlasi', 'phrasalverbs'];
 
     // Kısa açıklamalar
     const ACIKLAMA = {
-      'localradar': 'İlçe ilçe yemek mekânları ve Google puanları',
+      'lezzet-atlasi': 'İlçe ilçe yemek mekânları ve Google puanları',
       'phrasalverbs': 'İngilizce phrasal verb rehberi',
       'yakit-sarj-atlasi': 'Türkiye genelinde akaryakıt ve şarj istasyonları',
       'gezi-atlasi': 'Gezilecek yerler, puanlar ve rota planlama'
@@ -318,17 +318,22 @@ p.desc {
 
     // Repo adından farklı görünmesini istediğin adlar (Türkçe karakter, boşluk vb.)
     const ADLAR = {
-      'localradar': 'Lezzet Atlası',
+      'lezzet-atlasi': 'Lezzet Atlası',
       'yakit-sarj-atlasi': 'Yakıt ve Şarj Atlası',
       'gezi-atlasi': 'Gezi Atlası'
     };
 
     // Projeye özel ikonlar (listede olmayanlara varsayılan ikon atanır)
     const IKON = {
-      'localradar': '📍',
+      'lezzet-atlasi': '📍',
       'phrasalverbs': '📖',
       'yakit-sarj-atlasi': '⛽',
       'gezi-atlasi': '🧭'
+    };
+    const ESKI_PROJELER = {
+      'localradar': 'lezzet-atlasi',
+      'gezi-planlayici': 'gezi-atlasi',
+      'akaryakit-istasyonlari': 'yakit-sarj-atlasi'
     };
     const VARSAYILAN_IKON = '✦';
 
@@ -357,7 +362,8 @@ p.desc {
     }
 
     function sira(r) {
-      const i = SIRA.indexOf(r.name.toLowerCase());
+      const key = r.name.toLowerCase();
+      const i = SIRA.indexOf(ESKI_PROJELER[key] || key);
       return i === -1 ? 999 : i;
     }
 
@@ -369,7 +375,8 @@ p.desc {
       }
       repolar = repolar.slice().sort((a, b) => sira(a) - sira(b));
       repolar.forEach(r => {
-        const key = r.name.toLowerCase();
+        const eskiAd = r.name.toLowerCase();
+        const key = ESKI_PROJELER[eskiAd] || eskiAd;
         const aciklama = ACIKLAMA[key] || r.description || '';
         const ikon = IKON[key] || VARSAYILAN_IKON;
 
@@ -379,7 +386,7 @@ p.desc {
         a.innerHTML = `
           <div class="item-icon">${ikon}</div>
           <div class="item-body">
-            <div class="item-title">${ADLAR[key] || (key === 'gezi-planlayici' ? ADLAR['gezi-atlasi'] : key === 'akaryakit-istasyonlari' ? ADLAR['yakit-sarj-atlasi'] : ad(r.name))}</div>
+            <div class="item-title">${ADLAR[key] || ad(r.name)}</div>
             ${aciklama ? `<div class="item-desc">${aciklama}</div>` : ''}
           </div>
           <span class="item-arrow">→</span>
@@ -418,11 +425,9 @@ p.desc {
       .then(r => { if (!r.ok) throw 0; return r.json(); })
       .then(d => {
         const ana = r => r.name.toLowerCase() === KULLANICI + '.github.io';
-        const geziTasindi = d.some(r => r.name.toLowerCase() === 'gezi-atlasi' && r.has_pages);
-        const yakitTasindi = d.some(r => r.name.toLowerCase() === 'yakit-sarj-atlasi' && r.has_pages);
-        const siteler = d.filter(r => r.has_pages && !r.fork && !ana(r)
-          && !(geziTasindi && r.name.toLowerCase() === 'gezi-planlayici')
-          && !(yakitTasindi && r.name.toLowerCase() === 'akaryakit-istasyonlari'));
+        const yayinlar = d.filter(r => r.has_pages && !r.fork && !ana(r));
+        const yayindakiAdlar = new Set(yayinlar.map(r => r.name.toLowerCase()));
+        const siteler = yayinlar.filter(r => !yayindakiAdlar.has(ESKI_PROJELER[r.name.toLowerCase()]));
         const repolar = d.filter(r => !r.has_pages && !r.fork && !r.private && !ana(r));
         ciz(siteler.length ? siteler : YEDEK);
         cizRepolar(repolar.length ? repolar : YEDEK_REPO);
