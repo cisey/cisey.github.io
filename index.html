@@ -301,26 +301,26 @@ p.desc {
     const KULLANICI = 'cisey';
     const YEDEK = [
       { name: 'LocalRadar', description: 'İlçe ilçe yemek mekânları ve Google puanları' },
-      { name: 'gezi-planlayici', description: 'Gezilecek yerler, puanlar ve rota planlama' },
+      { name: 'gezi-atlasi', description: 'Gezilecek yerler, puanlar ve rota planlama' },
       { name: 'akaryakit-istasyonlari', description: 'Türkiye genelinde akaryakıt ve şarj istasyonları' }
     ];
 
     // Üstte görünmesini istediğin projeler (küçük harfle, sırayla)
-    const SIRA = ['localradar', 'gezi-planlayici', 'akaryakit-istasyonlari', 'phrasalverbs'];
+    const SIRA = ['localradar', 'gezi-atlasi', 'akaryakit-istasyonlari', 'phrasalverbs'];
 
     // Kısa açıklamalar
     const ACIKLAMA = {
       'localradar': 'İlçe ilçe yemek mekânları ve Google puanları',
       'phrasalverbs': 'İngilizce phrasal verb rehberi',
       'akaryakit-istasyonlari': 'Türkiye genelinde akaryakıt ve şarj istasyonları',
-      'gezi-planlayici': 'Gezilecek yerler, puanlar ve rota planlama'
+      'gezi-atlasi': 'Gezilecek yerler, puanlar ve rota planlama'
     };
 
     // Repo adından farklı görünmesini istediğin adlar (Türkçe karakter, boşluk vb.)
     const ADLAR = {
       'localradar': 'Lezzet Atlası',
       'akaryakit-istasyonlari': 'Yakıt ve Şarj Atlası',
-      'gezi-planlayici': 'Gezi Atlası'
+      'gezi-atlasi': 'Gezi Atlası'
     };
 
     // Projeye özel ikonlar (listede olmayanlara varsayılan ikon atanır)
@@ -328,7 +328,7 @@ p.desc {
       'localradar': '📍',
       'phrasalverbs': '📖',
       'akaryakit-istasyonlari': '⛽',
-      'gezi-planlayici': '🧭'
+      'gezi-atlasi': '🧭'
     };
     const VARSAYILAN_IKON = '✦';
 
@@ -379,7 +379,7 @@ p.desc {
         a.innerHTML = `
           <div class="item-icon">${ikon}</div>
           <div class="item-body">
-            <div class="item-title">${ADLAR[key] || ad(r.name)}</div>
+            <div class="item-title">${ADLAR[key] || (key === 'gezi-planlayici' ? ADLAR['gezi-atlasi'] : ad(r.name))}</div>
             ${aciklama ? `<div class="item-desc">${aciklama}</div>` : ''}
           </div>
           <span class="item-arrow">→</span>
@@ -418,7 +418,8 @@ p.desc {
       .then(r => { if (!r.ok) throw 0; return r.json(); })
       .then(d => {
         const ana = r => r.name.toLowerCase() === KULLANICI + '.github.io';
-        const siteler = d.filter(r => r.has_pages && !r.fork && !ana(r));
+        const geziTasindi = d.some(r => r.name.toLowerCase() === 'gezi-atlasi' && r.has_pages);
+        const siteler = d.filter(r => r.has_pages && !r.fork && !ana(r) && !(geziTasindi && r.name.toLowerCase() === 'gezi-planlayici'));
         const repolar = d.filter(r => !r.has_pages && !r.fork && !r.private && !ana(r));
         ciz(siteler.length ? siteler : YEDEK);
         cizRepolar(repolar.length ? repolar : YEDEK_REPO);
