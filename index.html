@@ -300,8 +300,9 @@ p.desc {
 
     const KULLANICI = 'cisey';
     const YEDEK = [
-      { name: 'local-radar-output', description: 'Local Radar çıktıları' },
-      { name: 'gezi-planlayici', description: 'Gezi planlama rehberi' }
+      { name: 'LocalRadar', description: 'İlçe ilçe yemek mekânları ve Google puanları' },
+      { name: 'gezi-planlayici', description: 'Gezilecek yerler, puanlar ve rota planlama' },
+      { name: 'akaryakit-istasyonlari', description: 'Türkiye genelinde akaryakıt ve şarj istasyonları' }
     ];
 
     // Üstte görünmesini istediğin projeler (küçük harfle, sırayla)
@@ -309,16 +310,17 @@ p.desc {
 
     // Kısa açıklamalar
     const ACIKLAMA = {
-      'localradar': 'İlçe ilçe yemek rehberleri',
+      'localradar': 'İlçe ilçe yemek mekânları ve Google puanları',
       'phrasalverbs': 'İngilizce phrasal verb rehberi',
-      'akaryakit-istasyonlari': 'Yol üstü akaryakıt ve şarj rehberi',
-      'gezi-planlayici': 'Gezi planlama rehberi'
+      'akaryakit-istasyonlari': 'Türkiye genelinde akaryakıt ve şarj istasyonları',
+      'gezi-planlayici': 'Gezilecek yerler, puanlar ve rota planlama'
     };
 
     // Repo adından farklı görünmesini istediğin adlar (Türkçe karakter, boşluk vb.)
     const ADLAR = {
-      'akaryakit-istasyonlari': 'Yakıt &amp; Şarj Radarı',
-      'gezi-planlayici': 'Gezi Planlayıcı'
+      'localradar': 'Lezzet Atlası',
+      'akaryakit-istasyonlari': 'Yakıt ve Şarj Atlası',
+      'gezi-planlayici': 'Gezi Atlası'
     };
 
     // Projeye özel ikonlar (listede olmayanlara varsayılan ikon atanır)
