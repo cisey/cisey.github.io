@@ -306,7 +306,7 @@ p.desc {
     ];
 
     // Üstte görünmesini istediğin projeler (küçük harfle, sırayla)
-    const SIRA = ['lezzet-atlasi', 'gezi-atlasi', 'yakit-sarj-atlasi', 'phrasalverbs'];
+    const SIRA = ['turkiye-atlasi', 'lezzet-atlasi', 'gezi-atlasi', 'yakit-sarj-atlasi', 'phrasalverbs'];
 
     // Kısa açıklamalar
     const ACIKLAMA = {
@@ -363,6 +363,7 @@ p.desc {
 
     function sira(r) {
       const key = r.name.toLowerCase();
+      if (key.includes('turkiye') || key.includes('türkiye')) return -1;
       const i = SIRA.indexOf(ESKI_PROJELER[key] || key);
       return i === -1 ? 999 : i;
     }
