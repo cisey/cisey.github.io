@@ -1,6 +1,8 @@
 # cisey.github.io
 
-Kişisel ana sayfa. GitHub Pages ile yayınlanır: https://cisey.github.io
+Kişisel ana sayfa. GitHub Pages ile yayınlanır.
+
+🌐 **Canlı site:** [https://cisey.github.io/](https://cisey.github.io/)
 
 Bu depo tek bir `index.html` dosyasından oluşur. Sayfa, Pages'i açık olan projelerimin listesini gösterir.
 
