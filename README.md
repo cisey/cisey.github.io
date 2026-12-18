@@ -1,5 +1,7 @@
 # cisey.github.io
 
+**Kod lisansı:** [MIT](LICENSE), yalnızca `cisey` tarafından yazılan özgün kodu kapsar. Üçüncü taraf bileşenler ve `Nizip.html` içindeki mekân verileri kapsam dışındadır.
+
 Kişisel ana sayfa. GitHub Pages ile yayınlanır.
 
 🌐 **Canlı site:** [https://cisey.github.io/](https://cisey.github.io/)
