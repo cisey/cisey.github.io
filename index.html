@@ -310,41 +310,45 @@ p.desc {
     ];
 
     // Üstte görünmesini istediğin projeler (küçük harfle, sırayla)
-    const SIRA = ['turkiye-atlasi', 'lezzet-atlasi', 'gezi-atlasi', 'yakit-sarj-atlasi', 'phrasalverbs'];
+    const SIRA = ['turkiye-atlasi', 'yemek', 'gezi', 'akaryakit-sarj', 'phrasalverbs'];
 
     // Kısa açıklamalar
     const ACIKLAMA = {
-      'lezzet-atlasi': 'İlçe ilçe yemek mekânları ve Google puanları',
+      'yemek': 'İlçe ilçe yemek mekânları ve Google puanları',
       'phrasalverbs': 'İngilizce phrasal verb rehberi',
-      'yakit-sarj-atlasi': 'Türkiye genelinde akaryakıt ve şarj istasyonları',
-      'gezi-atlasi': 'Gezilecek yerler, puanlar ve rota planlama'
+      'akaryakit-sarj': 'Türkiye genelinde akaryakıt ve şarj istasyonları',
+      'gezi': 'Gezilecek yerler, puanlar ve rota planlama'
     };
 
     // Repo adından farklı görünmesini istediğin adlar (Türkçe karakter, boşluk vb.)
     const ADLAR = {
       'nobet': 'Nöbet Çizelgesi',
-      'lezzet-atlasi': 'Lezzet Atlası',
-      'yakit-sarj-atlasi': 'Yakıt ve Şarj Atlası',
-      'gezi-atlasi': 'Gezi Atlası'
+      'yemek': 'Lezzet Atlası',
+      'akaryakit-sarj': 'Yakıt ve Şarj Atlası',
+      'gezi': 'Gezi Atlası'
     };
 
     // Projeye özel ikonlar (listede olmayanlara varsayılan ikon atanır)
     const IKON = {
       'turkiye-atlasi': '🗺️',
-      'lezzet-atlasi': '📍',
+      'yemek': '📍',
       'phrasalverbs': '📖',
-      'yakit-sarj-atlasi': '⛽',
-      'gezi-atlasi': '🧭',
+      'akaryakit-sarj': '⛽',
+      'gezi': '🧭',
       'github-kontrol-merkezi': '📊',
       'asistan': '🧰',
       'nobet': '📅'
     };
     const ESKI_PROJELER = {
+      'gezi-atlasi': 'gezi',
+      'lezzet-atlasi': 'yemek',
+      'yakit-sarj-atlasi': 'akaryakit-sarj',
       'nobet-cizelgesi': 'nobet',
-      'localradar': 'lezzet-atlasi',
-      'gezi-planlayici': 'gezi-atlasi',
-      'akaryakit-istasyonlari': 'yakit-sarj-atlasi'
+      'localradar': 'yemek',
+      'gezi-planlayici': 'gezi',
+      'akaryakit-istasyonlari': 'akaryakit-sarj'
     };
+    const TASINAN_PROJELER = new Set(['gezi', 'yemek', 'akaryakit-sarj']);
     const VARSAYILAN_IKON = '✦';
 
     // Web sitesi olmayan, sadece GitHub'a giden repolar (yedek liste)
@@ -432,6 +436,22 @@ p.desc {
       });
     }
 
+    async function yedekSiteleriCiz() {
+      // API yanıt vermezse yalnız açılabilen yeni sitelere geç.
+      const siteler = await Promise.all(YEDEK.map(async r => {
+        const yeni = ESKI_PROJELER[r.name];
+        if (!TASINAN_PROJELER.has(yeni)) return r;
+        try {
+          const yanit = await fetch('/' + yeni + '/', {
+            method: 'HEAD', cache: 'no-cache', signal: AbortSignal.timeout(3500)
+          });
+          if (yanit.ok) return { ...r, name: yeni };
+        } catch {}
+        return r;
+      }));
+      ciz(siteler);
+    }
+
     fetch('https://api.github.com/users/' + KULLANICI + '/repos?per_page=100&sort=updated')
       .then(r => { if (!r.ok) throw 0; return r.json(); })
       .then(d => {
@@ -439,11 +459,12 @@ p.desc {
         const yayinlar = d.filter(r => r.has_pages && !r.fork && !ana(r));
         const yayindakiAdlar = new Set(yayinlar.map(r => r.name.toLowerCase()));
         const siteler = yayinlar.filter(r => !yayindakiAdlar.has(ESKI_PROJELER[r.name.toLowerCase()]));
-        const repolar = d.filter(r => !r.has_pages && !r.fork && !r.private && !ana(r));
-        ciz(siteler.length ? siteler : YEDEK);
+        const repolar = d.filter(r => !r.has_pages && !r.fork && !r.private && !ana(r) && !TASINAN_PROJELER.has(r.name.toLowerCase()));
+        if (siteler.length) ciz(siteler);
+        else void yedekSiteleriCiz();
         cizRepolar(repolar.length ? repolar : YEDEK_REPO);
       })
-      .catch(() => { ciz(YEDEK); cizRepolar(YEDEK_REPO); });
+      .catch(() => { void yedekSiteleriCiz(); cizRepolar(YEDEK_REPO); });
   </script>
 </body>
 </html>
