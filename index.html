@@ -302,7 +302,10 @@ p.desc {
     });
 
     const KULLANICI = 'cisey';
+    const ASISTAN = { name: 'asistan', description: 'Araç, evrak ve kişisel kayıtları tarayıcıda düzenlemek için kişisel takip uygulaması.' };
+    const ASISTAN_URL = 'https://cisey.pages.dev/';
     const YEDEK = [
+      ASISTAN,
       { name: 'lezzet-atlasi', description: 'İlçe ilçe yemek mekânları ve Google puanları' },
       { name: 'gezi-atlasi', description: 'Gezilecek yerler, puanlar ve rota planlama' },
       { name: 'yakit-sarj-atlasi', description: 'Türkiye genelinde akaryakıt ve şarj istasyonları' },
@@ -397,7 +400,7 @@ p.desc {
 
         const a = document.createElement('a');
         a.className = 'item';
-        a.href = '/' + r.name + '/';
+        a.href = key === ASISTAN.name ? ASISTAN_URL : '/' + r.name + '/';
         a.innerHTML = `
           <div class="item-icon">${ikon}</div>
           <div class="item-body">
@@ -460,7 +463,7 @@ p.desc {
         const yayindakiAdlar = new Set(yayinlar.map(r => r.name.toLowerCase()));
         const siteler = yayinlar.filter(r => !yayindakiAdlar.has(ESKI_PROJELER[r.name.toLowerCase()]));
         const repolar = d.filter(r => !r.has_pages && !r.fork && !r.private && !ana(r) && !TASINAN_PROJELER.has(r.name.toLowerCase()));
-        if (siteler.length) ciz(siteler);
+        if (siteler.length) ciz(siteler.some(r => r.name.toLowerCase() === ASISTAN.name) ? siteler : [...siteler, ASISTAN]);
         else void yedekSiteleriCiz();
         cizRepolar(repolar.length ? repolar : YEDEK_REPO);
       })
