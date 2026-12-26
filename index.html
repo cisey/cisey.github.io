@@ -320,11 +320,12 @@ p.desc {
       { name: 'lezzet-atlasi', description: 'İlçe ilçe yemek mekânları ve Google puanları' },
       { name: 'gezi-atlasi', description: 'Gezilecek yerler, puanlar ve rota planlama' },
       { name: 'yakit-sarj-atlasi', description: 'Türkiye genelinde akaryakıt ve şarj istasyonları' },
-      { name: 'nobet', description: 'Yedi nöbet düzeni için nöbet çizelgesi' }
+      { name: 'nobet', description: 'Yedi nöbet düzeni için nöbet çizelgesi' },
+      { name: 'phrasalverbs', description: 'İngilizce phrasal verb rehberi' }
     ];
 
     // Üstte görünmesini istediğin projeler (küçük harfle, sırayla)
-    const SIRA = ['turkiye-atlasi', 'yemek', 'gezi', 'akaryakit-sarj', 'konaklama', 'phrasalverbs'];
+    const SIRA = ['turkiye-atlasi', 'yemek', 'gezi', 'akaryakit-sarj', 'konaklama'];
 
     // Kısa açıklamalar
     const ACIKLAMA = {
@@ -396,7 +397,11 @@ p.desc {
     function sira(r) {
       const key = r.name.toLowerCase();
       if (key.includes('turkiye') || key.includes('türkiye')) return -1;
-      const i = SIRA.indexOf(ESKI_PROJELER[key] || key);
+      const canonical = ESKI_PROJELER[key] || key;
+      // Other sites may be published later; keep these two at the bottom.
+      if (canonical === 'phrasalverbs') return 1000;
+      if (canonical === ASISTAN.name) return 1001;
+      const i = SIRA.indexOf(canonical);
       return i === -1 ? 999 : i;
     }
 
@@ -477,7 +482,7 @@ p.desc {
         const yayinlar = d.filter(r => r.has_pages && !r.fork && !ana(r));
         const yayindakiAdlar = new Set(yayinlar.map(r => r.name.toLowerCase()));
         const siteler = yayinlar.filter(r => !yayindakiAdlar.has(ESKI_PROJELER[r.name.toLowerCase()]));
-        const repolar = d.filter(r => !r.has_pages && !r.fork && !r.private && !ana(r) && !TASINAN_PROJELER.has(r.name.toLowerCase()));
+        const repolar = d.filter(r => !r.has_pages && !r.fork && !r.private && !ana(r) && r.name.toLowerCase() !== KULLANICI.toLowerCase() && !TASINAN_PROJELER.has(r.name.toLowerCase()));
         if (siteler.length) ciz(siteler.some(r => r.name.toLowerCase() === ASISTAN.name) ? siteler : [...siteler, ASISTAN]);
         else void yedekSiteleriCiz();
         cizRepolar(repolar.length ? repolar : YEDEK_REPO);
