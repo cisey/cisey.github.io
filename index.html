@@ -177,18 +177,16 @@ p.desc {
   font-weight: 600;
   letter-spacing: -0.01em;
   color: var(--text-main);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .item-desc {
   font-size: 13.5px;
   color: var(--text-muted);
   margin-top: 3px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .item-private .item-desc {
@@ -311,7 +309,7 @@ p.desc {
     });
 
     const KULLANICI = 'cisey';
-    const ASISTAN = { name: 'asistan', description: 'Özel erişim · Yalnızca proje sahibinin hesabıyla kullanılabilir.' };
+    const ASISTAN = { name: 'asistan', description: 'Özel erişim · Yalnızca proje sahibi.' };
     const ASISTAN_URL = 'https://kahveci.cloud.run/';
     const YEDEK = [
       ASISTAN,
@@ -329,11 +327,18 @@ p.desc {
 
     // Kısa açıklamalar
     const ACIKLAMA = {
-      'yemek': 'İlçe ilçe yemek mekânları ve Google puanları',
-      'phrasalverbs': 'İngilizce phrasal verb rehberi',
-      'konaklama': 'Türkiye’deki konaklama tesislerini keşfet',
-      'akaryakit-sarj': 'Türkiye genelinde akaryakıt ve şarj istasyonları',
-      'gezi': 'Gezilecek yerler, puanlar ve rota planlama'
+      'turkiye-atlasi': 'Gezi, lezzet ve yolculuk',
+      'yemek': 'Yemek mekânları ve puanları',
+      'phrasalverbs': 'Phrasal verb rehberi',
+      'konaklama': 'Otel ve konaklama rehberi',
+      'akaryakit-sarj': 'Yakıt ve şarj istasyonları',
+      'gezi': 'Gezilecek yerler ve rotalar',
+      'nobet': 'Nöbet ve vardiya takvimi',
+      'github-kontrol-merkezi': 'GitHub proje takip paneli',
+      'metrivue': 'Site sağlığı ve analiz',
+      'local-radar': 'Mekân tarama aracı',
+      'lyrics-overlay': 'Ekranda şarkı sözleri',
+      'alarm': 'Çevrimdışı alarm uygulaması'
     };
 
     // Repo adından farklı görünmesini istediğin adlar (Türkçe karakter, boşluk vb.)
@@ -380,13 +385,6 @@ p.desc {
       { name: 'metrivue', description: 'Web sitesi sağlığı, SEO, trafik ve gelir analizi' },
       { name: 'local-radar', description: '' }
     ];
-
-    // Repo açıklamaları (boşsa GitHub'daki açıklama kullanılır)
-    const REPO_ACIKLAMA = {
-      'lyrics-overlay': 'Senkronize şarkı sözleri uygulaması',
-      'metrivue': 'Web sitesi sağlığı, SEO, trafik ve gelir analizi',
-      'local-radar': 'Local Radar kaynak kodu'
-    };
 
     const REPO_IKON = '🔗';
 
@@ -444,7 +442,7 @@ p.desc {
       repoList.hidden = false;
       repolar.forEach(r => {
         const key = r.name.toLowerCase();
-        const aciklama = REPO_ACIKLAMA[key] || r.description || '';
+        const aciklama = ACIKLAMA[key] || r.description || '';
 
         const a = document.createElement('a');
         a.className = 'item';
