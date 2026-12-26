@@ -11,7 +11,7 @@
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Projeler</title>
+<title>Cihan Kahveci · Projeler</title>
 
 <!-- Sayfa açılırken tema yanıp sönmesini önler -->
 <script>
@@ -21,269 +21,34 @@
   })();
 </script>
 
-<!-- Font -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-
 <style>
-:root {
-  --bg: #f7f6f0;
-  --surface-hover: #e5ddd0;
-  --icon-bg: #e3dacb;
-  --border: #d9cfc0;
-  --text-main: #292524;
-  --text-muted: #6b635b;
-  --text-faint: #968c82;
-  --accent: #b45309;
-  --private-text: #b42318;
-}
-
-[data-theme="dark"] {
-  --bg: #141312;
-  --surface-hover: #1e1c1a;
-  --icon-bg: #221f1d;
-  --border: #2a2724;
-  --text-main: #f3efe8;
-  --text-muted: #9e978e;
-  --text-faint: #67615a;
-  --accent: #e09f5a;
-  --private-text: #fca5a5;
-}
-
-* { box-sizing: border-box; margin: 0; padding: 0; }
-
-body {
-  background-color: var(--bg);
-  color: var(--text-main);
-  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  -webkit-font-smoothing: antialiased;
-  transition: background-color 0.25s ease, color 0.25s ease;
-}
-
-.container {
-  width: 100%;
-  max-width: 640px;
-  margin: 0 auto;
-  padding: 64px 24px 48px;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-}
-
-/* Üst Alan */
-.header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 40px;
-}
-
-h1 {
-  font-size: 26px;
-  font-weight: 700;
-  letter-spacing: -0.025em;
-  line-height: 1.25;
-}
-
-p.desc {
-  color: var(--text-muted);
-  font-size: 14.5px;
-  margin-top: 6px;
-  line-height: 1.5;
-}
-
-/* Tema Butonu */
-.theme-btn {
-  flex-shrink: 0;
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
-  border: 1px solid var(--border);
-  background: transparent;
-  color: var(--text-muted);
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-}
-
-.theme-btn:hover {
-  background-color: var(--surface-hover);
-  color: var(--text-main);
-}
-
-.theme-btn svg {
-  width: 18px;
-  height: 18px;
-  stroke: currentColor;
-  fill: none;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.icon-sun { display: none; }
-[data-theme="dark"] .icon-sun { display: block; }
-[data-theme="dark"] .icon-moon { display: none; }
-
-/* Ultra Sade Liste */
-.list {
-  border-top: 1px solid var(--border);
-}
-
-.item {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 18px 12px;
-  margin: 0 -12px;
-  border-bottom: 1px solid var(--border);
-  border-radius: 12px;
-  text-decoration: none;
-  color: inherit;
-  transition: background-color 0.18s ease;
-}
-
-.item:hover {
-  background-color: var(--surface-hover);
-}
-
-.item-icon {
-  flex-shrink: 0;
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
-  background-color: var(--icon-bg);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 18px;
-  transition: background-color 0.25s ease;
-}
-
-.item-body {
-  flex: 1;
-  min-width: 0;
-}
-
-.item-title {
-  font-size: 15.5px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  color: var(--text-main);
-  white-space: normal;
-  overflow-wrap: anywhere;
-}
-
-.item-desc {
-  font-size: 13.5px;
-  color: var(--text-muted);
-  margin-top: 3px;
-  white-space: normal;
-  overflow-wrap: anywhere;
-}
-
-.item-private .item-desc {
-  color: var(--private-text);
-  font-weight: 600;
-  white-space: normal;
-  line-height: 1.4;
-}
-
-.item-arrow {
-  flex-shrink: 0;
-  color: var(--text-faint);
-  font-size: 16px;
-  transition: transform 0.2s ease, color 0.2s ease;
-}
-
-.item:hover .item-arrow {
-  color: var(--accent);
-  transform: translateX(3px);
-}
-
-/* Bölüm Başlığı */
-.section-title {
-  margin-top: 36px;
-  margin-bottom: 4px;
-  font-size: 12.5px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--text-faint);
-}
-
-/* Durum Mesajı */
-.state-msg {
-  text-align: center;
-  color: var(--text-muted);
-  padding: 48px 0;
-  font-size: 14px;
-}
-
-/* Alt Bilgi */
-.footer {
-  margin-top: auto;
-  padding-top: 48px;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  flex-wrap: wrap;
-  gap: 8px 16px;
-  font-size: 13px;
-}
-
-.footer a {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--text-muted);
-  text-decoration: none;
-  transition: color 0.2s ease;
-}
-
-.footer a:hover {
-  color: var(--text-main);
-}
-
-.footer svg {
-  width: 15px;
-  height: 15px;
-  fill: currentColor;
-}
-
-/* Mobil Uyum */
-@media (max-width: 480px) {
-  .container { padding: 40px 20px 36px; }
-  .header { margin-bottom: 28px; }
-  .item { padding: 16px 8px; margin: 0 -8px; gap: 12px; }
-}
+:root{color-scheme:light;--bg:#f5f5f1;--paper:#fff;--soft:#e8eeea;--line:#d8dfda;--ink:#24302c;--muted:#52645a;--accent:#17684f;--accent-soft:#e5f2ea;--private:#b42318;--private-soft:#fff4f2;--private-line:#e5b7af;--shadow:0 8px 30px rgba(32,54,42,.05)}
+[data-theme="dark"]{color-scheme:dark;--bg:#141b19;--paper:#202a27;--soft:#293a33;--line:#364a40;--ink:#edf5f0;--muted:#a8bdb1;--accent:#7cdbb4;--accent-soft:#244238;--private:#fca5a5;--private-soft:#382a29;--private-line:#71504c;--shadow:none}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;min-height:100vh} a{color:inherit} a,button{-webkit-tap-highlight-color:transparent} a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.container{width:min(1120px,100%);margin:auto;padding:28px 24px 30px}.header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.brand{display:flex;gap:10px;align-items:center;min-width:0}.monogram{width:42px;height:42px;border-radius:12px;background:var(--accent);color:var(--paper);display:grid;place-items:center;font-weight:850;letter-spacing:-.06em;font-size:18px;flex:none}.brand-name{font-size:15px;font-weight:750;line-height:1.25}.brand-sub{font-size:12px;color:var(--muted)}.header-actions{display:flex;gap:8px;align-items:center}.profile-link,.theme-btn{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--paper);display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;font-weight:650;color:var(--ink)}.profile-link{font-size:13px;padding:0 12px}.theme-btn{width:44px;cursor:pointer}.theme-btn svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.icon-sun{display:none}[data-theme="dark"] .icon-sun{display:block}[data-theme="dark"] .icon-moon{display:none}
+.hero{position:relative;overflow:hidden;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:26px 30px;margin-bottom:24px;box-shadow:var(--shadow);display:grid;grid-template-columns:minmax(0,1fr) 190px;align-items:center;gap:20px}.hero::before{content:'';position:absolute;inset:0 0 auto;height:4px;background:var(--accent)}.eyebrow{font-size:11px;font-weight:750;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 7px}h1{font-size:clamp(26px,4vw,43px);line-height:1.1;letter-spacing:-.035em;margin:0 0 8px;font-weight:780}.hero p:not(.eyebrow){color:var(--muted);font-size:14px;line-height:1.45;margin:0;max-width:590px}.hero-mark{justify-self:end;width:170px;height:106px;border-radius:14px;background:var(--soft);color:var(--accent);display:grid;place-items:center}.hero-mark svg{width:145px;height:85px}
+.group{margin:0 0 22px}.group[hidden]{display:none}.group-header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 8px}.section-title{margin:0;font-size:19px;line-height:1.3;font-weight:750;letter-spacing:-.015em}.group-note{font-size:12px;color:var(--muted);margin:0}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.cards-atlas{grid-template-columns:repeat(5,minmax(0,1fr))}.cards-tools,.cards-repos{grid-template-columns:repeat(2,minmax(0,1fr))}.item{position:relative;min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:13px 12px;display:flex;gap:10px;align-items:center;text-decoration:none;min-height:72px;box-shadow:var(--shadow);transition:border-color .15s,background .15s}.item:hover{border-color:var(--accent);background:var(--accent-soft)}.item-icon{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:19px;background:var(--soft)}.item-body{flex:1;min-width:0}.item-title{font-size:15px;font-weight:700;line-height:1.25;overflow-wrap:anywhere}.item-desc{color:var(--muted);font-size:12.5px;line-height:1.35;margin-top:4px;overflow-wrap:anywhere}.item-arrow{flex:none;color:var(--muted);font-size:15px;margin-left:auto}.cards-atlas .item{flex-wrap:wrap;align-content:flex-start;gap:8px;padding:12px;min-height:114px}.cards-atlas .item-body{flex:0 0 100%;order:2}.cards-atlas .item-arrow{align-self:flex-start}.cards-atlas .item[data-project="turkiye-atlasi"]{border-color:var(--accent);background:var(--accent-soft)}.item-private{border-color:var(--private-line);background:var(--private-soft)}.item-private .item-desc{color:var(--private);font-weight:650}.item-private:hover{background:var(--private-soft);border-color:var(--private)}.state-msg{padding:18px;color:var(--muted);background:var(--paper);border:1px solid var(--line);border-radius:12px}.footer{display:flex;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:15px;font-size:12px;color:var(--muted)}.footer a{text-decoration:none;display:inline-flex;align-items:center;gap:5px;min-height:30px}.footer a:hover{text-decoration:underline}.footer svg{width:15px;height:15px;fill:currentColor}
+@media(max-width:900px){.cards-atlas{grid-template-columns:repeat(3,minmax(0,1fr))}.cards{gap:8px}.hero-mark{width:145px}.hero{grid-template-columns:minmax(0,1fr) 145px}}
+@media(max-width:650px){.container{padding:14px 12px 22px}.header{margin-bottom:12px}.brand-sub{font-size:11px}.profile-link{padding:0 8px;font-size:12px}.hero{padding:18px 14px;display:block;margin-bottom:18px;border-radius:14px}.hero-mark{display:none}.hero p:not(.eyebrow){font-size:13px}.eyebrow{font-size:10px}h1{font-size:27px}.group{margin-bottom:18px}.section-title{font-size:17px}.group-note{font-size:11px}.cards,.cards-atlas,.cards-tools,.cards-repos{grid-template-columns:minmax(0,1fr);gap:6px}.item,.cards-atlas .item{flex-wrap:nowrap;align-content:normal;align-items:center;gap:10px;padding:9px 10px;min-height:57px}.cards-atlas .item-body{flex:1;order:0}.cards-atlas .item-arrow{align-self:center}.item-icon{width:33px;height:33px;font-size:18px}.item-title{font-size:14px}.item-desc{font-size:12px;margin-top:2px}.footer{padding-top:10px}.monogram{width:38px;height:38px}}
+@media(max-width:350px){.brand-sub{display:none}.header-actions{gap:5px}.profile-link{font-size:11px;padding:0 7px}.group-note{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
   <div class="container">
     <header class="header">
-      <div>
-        <h1>Projeler</h1>
-      </div>
+      <div class="brand"><span class="monogram" aria-hidden="true">CK</span><div><div class="brand-name">Cihan Kahveci</div><div class="brand-sub">Bağımsız geliştirici</div></div></div>
+      <div class="header-actions"><a class="profile-link" href="https://github.com/cisey" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       <button id="themeToggle" class="theme-btn" type="button" aria-label="Temayı değiştir" title="Temayı değiştir">
         <svg class="icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         <svg class="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-      </button>
+      </button></div>
     </header>
-
-    <main id="list" class="list">
-      <div class="state-msg">Yükleniyor…</div>
+    <main>
+      <section class="hero" aria-labelledby="heroTitle"><div><p class="eyebrow">Portföy / Projeler</p><h1 id="heroTitle">İşe yarayan yazılımlar.</h1><p>Türkiye rehberleri, masaüstü uygulamaları ve günlük hayatı kolaylaştıran araçlar.</p></div><div class="hero-mark" aria-hidden="true"><svg viewBox="0 0 160 88" fill="none"><rect x="3" y="3" width="154" height="82" rx="11" stroke="currentColor" opacity=".20"/><path d="M4 22h152M54 22v63" stroke="currentColor" opacity=".25"/><circle cx="14" cy="13" r="2.5" fill="currentColor"/><circle cx="24" cy="13" r="2.5" fill="currentColor" opacity=".5"/><path d="M66 66 84 46l14 9 20-20 25 9" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 33h30M14 43h20M14 53h25M14 63h16" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".48"/></svg></div></section>
+      <div id="list"><div class="state-msg" role="status">Yükleniyor…</div></div>
+      <section id="repoGroup" class="group" hidden><div class="group-header"><h2 id="repoTitle" class="section-title">Kod depoları</h2><p class="group-note">GitHub kaynakları</p></div><div id="repoList" class="cards cards-repos"></div></section>
     </main>
-
-    <h2 id="repoTitle" class="section-title" hidden>Kod depoları</h2>
-    <section id="repoList" class="list" hidden></section>
 
     <footer class="footer" aria-label="Proje bağlantıları">
       <a href="https://github.com/cisey/cisey.github.io">Bu sitenin GitHub deposu</a>
@@ -319,7 +84,9 @@ p.desc {
       { name: 'gezi-atlasi', description: 'Gezilecek yerler, puanlar ve rota planlama' },
       { name: 'yakit-sarj-atlasi', description: 'Türkiye genelinde akaryakıt ve şarj istasyonları' },
       { name: 'nobet', description: 'Yedi nöbet düzeni için nöbet çizelgesi' },
-      { name: 'phrasalverbs', description: 'İngilizce phrasal verb rehberi' }
+      { name: 'phrasalverbs', description: 'İngilizce phrasal verb rehberi' },
+      { name: 'metrivue' }, { name: 'local-radar' }, { name: 'lyrics-overlay' },
+      { name: 'github-kontrol-merkezi' }
     ];
 
     // Üstte görünmesini istediğin projeler (küçük harfle, sırayla)
@@ -348,7 +115,11 @@ p.desc {
       'konaklama': 'Konaklama Atlası',
       'yemek': 'Lezzet Atlası',
       'akaryakit-sarj': 'Yakıt ve Şarj Atlası',
-      'gezi': 'Gezi Atlası'
+      'gezi': 'Gezi Atlası',
+      'metrivue': 'Metrivue',
+      'local-radar': 'Local Radar',
+      'lyrics-overlay': 'Lyrics Overlay',
+      'github-kontrol-merkezi': 'GitHub Kontrol Merkezi'
     };
 
     // Projeye özel ikonlar (listede olmayanlara varsayılan ikon atanır)
@@ -383,14 +154,15 @@ p.desc {
     const YEDEK_REPO = [
       { name: 'lyrics-overlay', description: '' },
       { name: 'metrivue', description: 'Web sitesi sağlığı, SEO, trafik ve gelir analizi' },
-      { name: 'local-radar', description: '' }
+      { name: 'local-radar', description: '' },
+      { name: 'alarm', description: '' }
     ];
 
     const REPO_IKON = '🔗';
 
     const list = document.getElementById('list');
     const repoList = document.getElementById('repoList');
-    const repoTitle = document.getElementById('repoTitle');
+    const repoGroup = document.getElementById('repoGroup');
 
     function ad(n) {
       return n.replace(/[-_]+/g, ' ').replace(/\b\p{L}/gu, c => c.toLocaleUpperCase('tr'));
@@ -407,58 +179,45 @@ p.desc {
       return i === -1 ? 999 : i;
     }
 
-    function ciz(repolar) {
-      list.innerHTML = '';
-      if (!repolar.length) {
-        list.innerHTML = '<div class="state-msg">Henüz yayınlanmış proje yok.</div>';
-        return;
-      }
-      repolar = repolar.slice().sort((a, b) => sira(a) - sira(b));
-      repolar.forEach(r => {
-        const eskiAd = r.name.toLowerCase();
-        const key = ESKI_PROJELER[eskiAd] || eskiAd;
-        const aciklama = key === ASISTAN.name ? ASISTAN.description : (ACIKLAMA[key] || r.description || '');
-        const ikon = IKON[key] || VARSAYILAN_IKON;
-
-        const a = document.createElement('a');
-        a.className = key === ASISTAN.name ? 'item item-private' : 'item';
-        a.href = key === ASISTAN.name ? ASISTAN_URL : '/' + r.name + '/';
-        a.innerHTML = `
-          <div class="item-icon">${ikon}</div>
-          <div class="item-body">
-            <div class="item-title">${ADLAR[key] || ad(r.name)}</div>
-            ${aciklama ? `<div class="item-desc">${aciklama}</div>` : ''}
-          </div>
-          <span class="item-arrow">→</span>
-        `;
-        list.appendChild(a);
-      });
+    const ATLASLAR = new Set(SIRA);
+    const MASAUSTU = ['metrivue', 'local-radar', 'lyrics-overlay'];
+    function keyFor(r) { const k = r.name.toLowerCase(); return ESKI_PROJELER[k] || k; }
+    function element(tag, cls, value) {
+      const el = document.createElement(tag); el.className = cls;
+      if (value !== undefined) el.textContent = value;
+      return el;
     }
-
+    function card(r, repo = false) {
+      const key = repo ? r.name.toLowerCase() : keyFor(r);
+      const aciklama = key === ASISTAN.name ? ASISTAN.description : (ACIKLAMA[key] || r.description || '');
+      const a = element('a', key === ASISTAN.name && !repo ? 'item item-private' : 'item');
+      a.dataset.project = key;
+      a.href = repo ? 'https://github.com/' + KULLANICI + '/' + encodeURIComponent(r.name) : key === ASISTAN.name ? ASISTAN_URL : '/' + encodeURIComponent(r.name) + '/';
+      if (repo) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+      const icon = element('span','item-icon',IKON[key] || (repo ? REPO_IKON : VARSAYILAN_IKON)); icon.setAttribute('aria-hidden','true');
+      const body = element('div','item-body'); body.append(element('div','item-title',ADLAR[key] || ad(r.name)));
+      if (aciklama) body.append(element('div','item-desc',aciklama));
+      const arrow=element('span','item-arrow',repo ? '↗' : '→'); arrow.setAttribute('aria-hidden','true');
+      a.append(icon,body,arrow); return a;
+    }
+    function group(title, note, cls, entries) {
+      if (!entries.length) return;
+      const sec=element('section','group'); const hdr=element('div','group-header');
+      hdr.append(element('h2','section-title',title),element('p','group-note',note));
+      const cards=element('div','cards '+cls); entries.forEach(r=>cards.append(card(r)));
+      sec.append(hdr,cards); list.append(sec);
+    }
+    function ciz(repolar) {
+      list.replaceChildren();
+      if (!repolar.length) { list.append(element('div','state-msg','Henüz yayınlanmış proje yok.'));return; }
+      const sorted=repolar.slice().sort((a,b)=>sira(a)-sira(b));
+      group('Atlaslar','Türkiye rehberleri','cards-atlas',sorted.filter(r=>ATLASLAR.has(keyFor(r))));
+      group('Masaüstü uygulamaları','Ürünler','cards-apps',sorted.filter(r=>MASAUSTU.includes(keyFor(r))).sort((a,b)=>MASAUSTU.indexOf(keyFor(a))-MASAUSTU.indexOf(keyFor(b))));
+      group('Diğer araçlar','Günlük kullanım','cards-tools',sorted.filter(r=>!ATLASLAR.has(keyFor(r))&&!MASAUSTU.includes(keyFor(r))));
+    }
     function cizRepolar(repolar) {
-      repoList.innerHTML = '';
-      if (!repolar.length) return;
-      repoTitle.hidden = false;
-      repoList.hidden = false;
-      repolar.forEach(r => {
-        const key = r.name.toLowerCase();
-        const aciklama = ACIKLAMA[key] || r.description || '';
-
-        const a = document.createElement('a');
-        a.className = 'item';
-        a.href = 'https://github.com/' + KULLANICI + '/' + r.name;
-        a.target = '_blank';
-        a.rel = 'noopener noreferrer';
-        a.innerHTML = `
-          <div class="item-icon">${IKON[key] || REPO_IKON}</div>
-          <div class="item-body">
-            <div class="item-title">${ad(r.name)}</div>
-            ${aciklama ? `<div class="item-desc">${aciklama}</div>` : ''}
-          </div>
-          <span class="item-arrow">↗</span>
-        `;
-        repoList.appendChild(a);
-      });
+      repoList.replaceChildren(); repoGroup.hidden = !repolar.length;
+      repolar.forEach(r=>repoList.append(card(r,true)));
     }
 
     async function yedekSiteleriCiz() {
@@ -481,7 +240,7 @@ p.desc {
       .then(r => { if (!r.ok) throw 0; return r.json(); })
       .then(d => {
         const ana = r => r.name.toLowerCase() === KULLANICI + '.github.io';
-        const yayinlar = d.filter(r => r.has_pages && !r.fork && !ana(r));
+        const yayinlar = d.filter(r => r.has_pages && !r.fork && !r.private && !ana(r) && r.name.toLowerCase() !== KULLANICI.toLowerCase());
         const yayindakiAdlar = new Set(yayinlar.map(r => r.name.toLowerCase()));
         const siteler = yayinlar.filter(r => !yayindakiAdlar.has(ESKI_PROJELER[r.name.toLowerCase()]));
         const repolar = d.filter(r => !r.has_pages && !r.fork && !r.private && !ana(r) && r.name.toLowerCase() !== KULLANICI.toLowerCase() && !TASINAN_PROJELER.has(r.name.toLowerCase()));
