@@ -315,6 +315,8 @@ p.desc {
     const ASISTAN_URL = 'https://kahveci.cloud.run/';
     const YEDEK = [
       ASISTAN,
+      { name: 'turkiye-atlasi', description: 'Türkiye’nin gezi, lezzet, yakıt, şarj ve yolculuk rehberi' },
+      { name: 'konaklama', description: 'Türkiye’deki konaklama tesislerini keşfet' },
       { name: 'lezzet-atlasi', description: 'İlçe ilçe yemek mekânları ve Google puanları' },
       { name: 'gezi-atlasi', description: 'Gezilecek yerler, puanlar ve rota planlama' },
       { name: 'yakit-sarj-atlasi', description: 'Türkiye genelinde akaryakıt ve şarj istasyonları' },
@@ -322,12 +324,13 @@ p.desc {
     ];
 
     // Üstte görünmesini istediğin projeler (küçük harfle, sırayla)
-    const SIRA = ['turkiye-atlasi', 'yemek', 'gezi', 'akaryakit-sarj', 'phrasalverbs'];
+    const SIRA = ['turkiye-atlasi', 'yemek', 'gezi', 'akaryakit-sarj', 'konaklama', 'phrasalverbs'];
 
     // Kısa açıklamalar
     const ACIKLAMA = {
       'yemek': 'İlçe ilçe yemek mekânları ve Google puanları',
       'phrasalverbs': 'İngilizce phrasal verb rehberi',
+      'konaklama': 'Türkiye’deki konaklama tesislerini keşfet',
       'akaryakit-sarj': 'Türkiye genelinde akaryakıt ve şarj istasyonları',
       'gezi': 'Gezilecek yerler, puanlar ve rota planlama'
     };
@@ -335,6 +338,8 @@ p.desc {
     // Repo adından farklı görünmesini istediğin adlar (Türkçe karakter, boşluk vb.)
     const ADLAR = {
       'nobet': 'Nöbet Çizelgesi',
+      'turkiye-atlasi': 'Türkiye Atlası',
+      'konaklama': 'Konaklama Atlası',
       'yemek': 'Lezzet Atlası',
       'akaryakit-sarj': 'Yakıt ve Şarj Atlası',
       'gezi': 'Gezi Atlası'
@@ -347,6 +352,7 @@ p.desc {
       'phrasalverbs': '📖',
       'akaryakit-sarj': '⛽',
       'gezi': '🧭',
+      'konaklama': '🏨',
       'github-kontrol-merkezi': '📊',
       'asistan': '🧰',
       'nobet': '📅'
