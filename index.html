@@ -36,6 +36,7 @@
   --text-muted: #6b635b;
   --text-faint: #968c82;
   --accent: #b45309;
+  --private-text: #b42318;
 }
 
 [data-theme="dark"] {
@@ -47,6 +48,7 @@
   --text-muted: #9e978e;
   --text-faint: #67615a;
   --accent: #e09f5a;
+  --private-text: #fca5a5;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -189,6 +191,13 @@ p.desc {
   text-overflow: ellipsis;
 }
 
+.item-private .item-desc {
+  color: var(--private-text);
+  font-weight: 600;
+  white-space: normal;
+  line-height: 1.4;
+}
+
 .item-arrow {
   flex-shrink: 0;
   color: var(--text-faint);
@@ -302,8 +311,8 @@ p.desc {
     });
 
     const KULLANICI = 'cisey';
-    const ASISTAN = { name: 'asistan', description: 'Araç, evrak ve kişisel kayıtları tarayıcıda düzenlemek için kişisel takip uygulaması.' };
-    const ASISTAN_URL = 'https://cisey.pages.dev/';
+    const ASISTAN = { name: 'asistan', description: 'Özel erişim · Yalnızca proje sahibinin hesabıyla kullanılabilir.' };
+    const ASISTAN_URL = 'https://kahveci.cloud.run/';
     const YEDEK = [
       ASISTAN,
       { name: 'lezzet-atlasi', description: 'İlçe ilçe yemek mekânları ve Google puanları' },
@@ -357,14 +366,14 @@ p.desc {
     // Web sitesi olmayan, sadece GitHub'a giden repolar (yedek liste)
     const YEDEK_REPO = [
       { name: 'lyrics-overlay', description: '' },
-      { name: 'sitehealth', description: '' },
+      { name: 'metrivue', description: 'Web sitesi sağlığı, SEO, trafik ve gelir analizi' },
       { name: 'local-radar', description: '' }
     ];
 
     // Repo açıklamaları (boşsa GitHub'daki açıklama kullanılır)
     const REPO_ACIKLAMA = {
       'lyrics-overlay': 'Senkronize şarkı sözleri uygulaması',
-      'sitehealth': 'Site sağlık kontrol aracı',
+      'metrivue': 'Web sitesi sağlığı, SEO, trafik ve gelir analizi',
       'local-radar': 'Local Radar kaynak kodu'
     };
 
@@ -395,11 +404,11 @@ p.desc {
       repolar.forEach(r => {
         const eskiAd = r.name.toLowerCase();
         const key = ESKI_PROJELER[eskiAd] || eskiAd;
-        const aciklama = ACIKLAMA[key] || r.description || '';
+        const aciklama = key === ASISTAN.name ? ASISTAN.description : (ACIKLAMA[key] || r.description || '');
         const ikon = IKON[key] || VARSAYILAN_IKON;
 
         const a = document.createElement('a');
-        a.className = 'item';
+        a.className = key === ASISTAN.name ? 'item item-private' : 'item';
         a.href = key === ASISTAN.name ? ASISTAN_URL : '/' + r.name + '/';
         a.innerHTML = `
           <div class="item-icon">${ikon}</div>
