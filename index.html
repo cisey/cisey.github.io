@@ -356,7 +356,11 @@ p.desc {
       'konaklama': '🏨',
       'github-kontrol-merkezi': '📊',
       'asistan': '🧰',
-      'nobet': '📅'
+      'nobet': '📅',
+      'metrivue': '📈',
+      'local-radar': '📡',
+      'lyrics-overlay': '🎵',
+      'alarm': '⏰'
     };
     const ESKI_PROJELER = {
       'gezi-atlasi': 'gezi',
@@ -448,7 +452,7 @@ p.desc {
         a.target = '_blank';
         a.rel = 'noopener noreferrer';
         a.innerHTML = `
-          <div class="item-icon">${REPO_IKON}</div>
+          <div class="item-icon">${IKON[key] || REPO_IKON}</div>
           <div class="item-body">
             <div class="item-title">${ad(r.name)}</div>
             ${aciklama ? `<div class="item-desc">${aciklama}</div>` : ''}
