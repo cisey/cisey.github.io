@@ -12,6 +12,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Projeler</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 
 <!-- Sayfa açılırken tema yanıp sönmesini önler -->
 <script>
@@ -31,6 +32,7 @@
 @media(max-width:900px){.cards-atlas{grid-template-columns:repeat(3,minmax(0,1fr))}.cards{gap:8px}.hero-mark{width:145px}.hero{grid-template-columns:minmax(0,1fr) 145px}}
 @media(max-width:650px){.container{padding:14px 12px 22px}.header{margin-bottom:12px}.brand-sub{font-size:11px}.profile-link{padding:0 8px;font-size:12px}.hero{padding:18px 14px;display:block;margin-bottom:18px;border-radius:14px}.hero-mark{display:none}.hero p:not(.eyebrow){font-size:13px}.eyebrow{font-size:10px}h1{font-size:27px}.group{margin-bottom:18px}.section-title{font-size:17px}.group-note{font-size:11px}.cards,.cards-atlas,.cards-tools,.cards-repos{grid-template-columns:minmax(0,1fr);gap:6px}.item,.cards-atlas .item{flex-wrap:nowrap;align-content:normal;align-items:center;gap:10px;padding:9px 10px;min-height:57px}.cards-atlas .item-body{flex:1;order:0}.cards-atlas .item-arrow{align-self:center}.item-icon{width:33px;height:33px;font-size:18px}.item-title{font-size:14px}.item-desc{font-size:12px;margin-top:2px}.footer{padding-top:10px}.monogram{width:38px;height:38px}}
 @media(max-width:350px){.brand-sub{display:none}.header-actions{gap:5px}.profile-link{font-size:11px;padding:0 7px}.group-note{display:none}}
+.arabic-mark{font-family:'Traditional Arabic','Segoe UI',Arial,sans-serif;background:var(--accent-soft);color:var(--accent);font-size:25px;font-weight:700;line-height:1}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -85,6 +87,7 @@
       { name: 'yakit-sarj-atlasi', description: 'Türkiye genelinde akaryakıt ve şarj istasyonları' },
       { name: 'nobet', description: 'Yedi nöbet düzeni için nöbet çizelgesi' },
       { name: 'phrasalverbs', description: 'İngilizce phrasal verb rehberi' },
+      { name: 'arapca-atolyesi', description: 'Kur’an Arapçası öğrenme' },
       { name: 'metrivue' }, { name: 'local-radar' }, { name: 'lyrics-overlay' },
       { name: 'github-kontrol-merkezi' }
     ];
@@ -97,6 +100,7 @@
       'turkiye-atlasi': 'Gezi, lezzet ve yolculuk',
       'yemek': 'Yemek mekânları ve puanları',
       'phrasalverbs': 'Phrasal verb rehberi',
+      'arapca-atolyesi': 'Kur’an Arapçası öğrenme',
       'konaklama': 'Otel ve konaklama rehberi',
       'akaryakit-sarj': 'Yakıt ve şarj istasyonları',
       'gezi': 'Gezilecek yerler ve rotalar',
@@ -111,6 +115,7 @@
     // Repo adından farklı görünmesini istediğin adlar (Türkçe karakter, boşluk vb.)
     const ADLAR = {
       'nobet': 'Nöbet Çizelgesi',
+      'arapca-atolyesi': 'Arapça Atölyesi',
       'turkiye-atlasi': 'Türkiye Atlası',
       'konaklama': 'Konaklama Atlası',
       'yemek': 'Lezzet Atlası',
@@ -127,6 +132,7 @@
       'turkiye-atlasi': '🗺️',
       'yemek': '📍',
       'phrasalverbs': '📖',
+      'arapca-atolyesi': 'ع',
       'akaryakit-sarj': '⛽',
       'gezi': '🧭',
       'konaklama': '🏨',
@@ -195,6 +201,7 @@
       a.href = repo ? 'https://github.com/' + KULLANICI + '/' + encodeURIComponent(r.name) : key === ASISTAN.name ? ASISTAN_URL : '/' + encodeURIComponent(r.name) + '/';
       if (repo) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
       const icon = element('span','item-icon',IKON[key] || (repo ? REPO_IKON : VARSAYILAN_IKON)); icon.setAttribute('aria-hidden','true');
+      if (key === 'arapca-atolyesi') { icon.lang = 'ar'; icon.dir = 'rtl'; icon.classList.add('arabic-mark'); }
       const body = element('div','item-body'); body.append(element('div','item-title',ADLAR[key] || ad(r.name)));
       if (aciklama) body.append(element('div','item-desc',aciklama));
       const arrow=element('span','item-arrow',repo ? '↗' : '→'); arrow.setAttribute('aria-hidden','true');
