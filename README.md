@@ -10,9 +10,9 @@ Bu depo tek bir `index.html` dosyasından oluşur. Sayfa, Pages'i açık olan pr
 
 ## Projeler
 
-- **Local Radar** — Google Haritalar verisinden mahalle/ilçe/il bazında "nerede yenir, nereye gidilir" rehberleri üretir.
-  - Rehberler ve site: https://cisey.github.io/LocalRadar
-  - Rehber çıktıları ve site: https://github.com/cisey/LocalRadar
+- **Yemek Atlası** — İl ve ilçelere göre yemek rehberleri; Local Radar ayrı bir masaüstü tarama aracıdır.
+  - Rehberler ve site: https://cisey.github.io/yemek/
+  - Rehber çıktıları ve site: https://github.com/cisey/yemek
   - Program (kaynak kod): https://github.com/cisey/local-radar
 
 ## Nasıl güncellenir?
