@@ -31,6 +31,7 @@
 @media(max-width:900px){.cards-atlas{grid-template-columns:repeat(3,minmax(0,1fr))}.cards{gap:8px}}
 @media(max-width:650px){.container{padding:14px 12px 22px}.header{margin-bottom:12px}.brand-name{font-size:17px}.profile-link{padding:0 8px;font-size:12px}.group{margin-bottom:18px}.section-title{font-size:17px}.group-note{font-size:11px}.cards,.cards-atlas,.cards-tools,.cards-repos{grid-template-columns:minmax(0,1fr);gap:6px}.item,.cards-atlas .item{flex-wrap:nowrap;align-content:normal;align-items:center;gap:10px;padding:9px 10px;min-height:57px}.cards-atlas .item-body{flex:1;order:0}.cards-atlas .item-arrow{align-self:center}.item-icon{width:33px;height:33px;font-size:18px}.item-title{font-size:14px}.item-desc{font-size:12px;margin-top:2px}.footer{padding-top:10px}.monogram{width:38px;height:38px}}
 @media(max-width:350px){.header-actions{gap:5px}.profile-link{font-size:11px;padding:0 7px}.group-note{display:none}}
+.lezzet-mark{background:transparent}.lezzet-mark img{display:block;width:100%;height:100%;object-fit:contain}
 .habit-mark{background:var(--accent-soft);color:var(--accent);font-weight:800;font-size:13px;line-height:1;letter-spacing:-.025em}
 .arabic-mark{font-family:'Traditional Arabic','Segoe UI',Arial,sans-serif;background:var(--accent-soft);color:var(--accent);font-size:25px;font-weight:700;line-height:1}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -206,6 +207,12 @@
       a.href = repo ? 'https://github.com/' + KULLANICI + '/' + encodeURIComponent(r.name) : key === ASISTAN.name ? ASISTAN_URL : '/' + encodeURIComponent(r.name) + '/';
       if (repo) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
       const icon = element('span','item-icon',IKON[key] || (repo ? REPO_IKON : VARSAYILAN_IKON)); icon.setAttribute('aria-hidden','true');
+      if (key === 'yemek' && !repo) {
+        const mark = document.createElement('img');
+        mark.src = './assets/lezzet-atlasi.svg'; mark.alt = '';
+        mark.width = 36; mark.height = 36;
+        icon.classList.add('lezzet-mark'); icon.replaceChildren(mark);
+      }
       if (key === '4-7') icon.classList.add('habit-mark');
       if (key === 'arapca-atolyesi') { icon.lang = 'ar'; icon.dir = 'rtl'; icon.classList.add('arabic-mark'); }
       const body = element('div','item-body'); body.append(element('div','item-title',ADLAR[key] || ad(r.name)));
